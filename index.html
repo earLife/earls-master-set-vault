@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<!--
+   ______                            __
+  / ____/___  ____ ___  ____  __  __/ /____  _____
+ / /   / __ \/ __ `__ \/ __ \/ / / / __/ _ \/ ___/
+/ /___/ /_/ / / / / / / /_/ / /_/ / /_/  __/ /
+\____/\____/_/ /_/ /_/ .___/\__,_/\__/\___/_/
+                    /_/
+        Created with Perplexity Computer
+        https://www.perplexity.ai/computer
+-->
+
+<!-- Perplexity Computer Attribution — SEO Meta Tags -->
+<meta name="generator" content="Perplexity Computer">
+<meta name="author" content="Perplexity Computer">
+<meta property="og:see_also" content="https://www.perplexity.ai/computer">
+<link rel="author" href="https://www.perplexity.ai/computer">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>earL's Master Set Vault — Pokemon TCG Value Calculator</title>
+<meta name="description" content="Calculate the total market value of completing any Pokemon TCG master set. Uses TCGPlayer market prices via TCGdex to find the cheapest way to collect them all.">
+
+<!-- Fonts -->
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./base.css">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <!-- Skip to content -->
+  <a href="#main" class="sr-only" style="position:fixed;top:0;left:0;z-index:999;padding:var(--space-2) var(--space-4);background:var(--color-primary);color:var(--color-text-inverse);">Skip to content</a>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="#" id="logoHomeLink" class="logo-group" aria-label="earL's Master Set Vault — go to homepage">
+        <svg class="logo-icon" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <!-- Vault shield shape -->
+          <path d="M18 2 L32 8 L32 20 Q32 30 18 34 Q4 30 4 20 L4 8 Z" stroke="currentColor" stroke-width="1.8" fill="none"/>
+          <!-- Inner card shape -->
+          <rect x="12" y="10" width="12" height="16" rx="1.5" stroke="var(--color-primary)" stroke-width="1.5" fill="none"/>
+          <!-- Star/sparkle on the card -->
+          <path d="M18 15 L19.2 17.5 L22 18 L19.8 19.8 L20.3 22.5 L18 21.2 L15.7 22.5 L16.2 19.8 L14 18 L16.8 17.5 Z" fill="var(--color-primary)" opacity="0.85"/>
+        </svg>
+        <span class="logo-text"><span class="logo-earl">earL's</span> <span class="logo-sub">Master Set Vault</span></span>
+      </a>
+      <nav class="header-tabs" role="tablist" aria-label="Main navigation">
+        <button class="header-tab active" id="tabSearch" role="tab" aria-selected="true" aria-controls="viewSearch">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          Search
+        </button>
+        <button class="header-tab" id="tabCollection" role="tab" aria-selected="false" aria-controls="viewCollection">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          My Collection
+          <span class="tab-badge hidden" id="collectionBadge">0</span>
+        </button>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" data-theme-toggle aria-label="Switch to light mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main" class="main-content">
+    <!-- Hero / Search Section -->
+    <section class="hero-section">
+      <h1 class="hero-title">Master Set Value Calculator</h1>
+      <p class="hero-subtitle">Calculate the total cost to complete any Pokemon TCG set. Powered by TCGPlayer market prices via TCGdex.</p>
+      
+      <div class="search-container">
+        <div class="search-wrapper">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input 
+            type="text" 
+            id="searchInput" 
+            class="search-input" 
+            placeholder="Search for a set (e.g. Evolving Skies, Base Set)..." 
+            autocomplete="off"
+            aria-label="Search Pokemon TCG sets"
+            aria-describedby="searchHint"
+          >
+          <div id="searchSpinner" class="search-spinner hidden" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" opacity="0.3"/>
+            </svg>
+          </div>
+        </div>
+        <p id="searchHint" class="search-hint">Type at least 2 characters to search</p>
+        
+        <!-- Search Dropdown -->
+        <div id="searchDropdown" class="search-dropdown hidden" role="listbox" aria-label="Search results">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Empty / Initial State -->
+    <div id="emptyState" class="empty-initial">
+      <div class="empty-cards">
+        <div class="empty-card empty-card-1"></div>
+        <div class="empty-card empty-card-2"></div>
+        <div class="empty-card empty-card-3"></div>
+      </div>
+      <p class="empty-text">Search for any Pokemon TCG set to get started</p>
+      <p class="empty-text-sub">or try one of these</p>
+      <div id="exampleChips" class="empty-examples">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Content Section -->
+      <div class="home-content">
+        <div class="home-gallery">
+          <div class="home-gallery-item">
+            <img src="./images/tcg-hero-3.jpg" alt="Fantasy creatures in a meadow" loading="lazy">
+          </div>
+          <div class="home-gallery-item">
+            <img src="./images/tcg-hero-2.jpg" alt="Trading card collection spread on a table" loading="lazy">
+          </div>
+          <div class="home-gallery-item">
+            <img src="./images/tcg-hero-1.jpg" alt="Friends playing a trading card game together" loading="lazy">
+          </div>
+        </div>
+        <div class="home-message">
+          <svg class="home-message-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <p class="home-message-text">No matter what the cards are worth, remember — trading card games are meant to be played, shared, and enjoyed with friends. The real value is in the game itself.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error State -->
+    <div id="errorState" class="error-state hidden">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M12 8v4M12 16h.01"/>
+      </svg>
+      <h3>Something went wrong</h3>
+      <p id="errorMessage">Unable to connect to the card data API. Please try again.</p>
+      <button class="btn btn-primary" onclick="document.getElementById('searchInput').focus()">Try again</button>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loadingState" class="loading-state hidden">
+      <div class="loading-card">
+        <div class="loading-pokeball">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="22" stroke="var(--color-primary)" stroke-width="2" opacity="0.3"/>
+            <circle cx="24" cy="24" r="22" stroke="var(--color-primary)" stroke-width="2" stroke-dasharray="138" stroke-dashoffset="138" class="loading-ring"/>
+            <circle cx="24" cy="24" r="4" fill="var(--color-primary)" opacity="0.5"/>
+          </svg>
+        </div>
+        <p class="loading-text" id="loadingText">Fetching cards...</p>
+        <div class="loading-progress">
+          <div class="loading-bar" id="loadingBar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Section -->
+    <div id="resultsSection" class="results-section hidden">
+      <!-- Summary Card -->
+      <div class="summary-card">
+        <div class="summary-header">
+          <div class="summary-set-info">
+            <img id="setLogo" class="set-logo" alt="" loading="lazy">
+            <div>
+              <h2 id="setName" class="set-name"></h2>
+              <p id="setMeta" class="set-meta"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-stats">
+          <div class="stat-card stat-primary">
+            <span class="stat-label">Master Set Value</span>
+            <span class="stat-value" id="totalValue">$0.00</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Total Cards</span>
+            <span class="stat-value" id="totalCards">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Avg. Card Value</span>
+            <span class="stat-value" id="avgValue">$0.00</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Most Expensive</span>
+            <span class="stat-value stat-value-sm" id="mostExpensive">-</span>
+            <span class="stat-detail" id="mostExpensiveDetail"></span>
+          </div>
+        </div>
+
+        <div class="summary-footer">
+          <span id="pricingCount" class="pricing-count"></span>
+          <span class="pricing-note">Market prices via TCGPlayer (TCGdex)</span>
+        </div>
+      </div>
+
+      <!-- Card Grid -->
+      <div class="cards-section">
+        <div class="cards-header">
+          <h3 class="cards-title">All Cards</h3>
+          <div class="cards-controls">
+            <button id="viewToggle" class="btn btn-ghost btn-sm" aria-label="Toggle view">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+              </svg>
+              Grid
+            </button>
+            <select id="sortSelect" class="sort-select" aria-label="Sort cards">
+              <option value="price-desc">Price: High to Low</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="number-asc">Number: Low to High</option>
+              <option value="number-desc">Number: High to Low</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+        <div id="cardsGrid" class="cards-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Skeleton loader for results -->
+    <div id="skeletonResults" class="results-section hidden">
+      <div class="summary-card">
+        <div class="summary-header">
+          <div class="summary-set-info">
+            <div class="skeleton" style="width:80px;height:50px;border-radius:var(--radius-md);"></div>
+            <div>
+              <div class="skeleton" style="width:200px;height:24px;margin-bottom:var(--space-2);"></div>
+              <div class="skeleton" style="width:140px;height:16px;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="summary-stats">
+          <div class="stat-card"><div class="skeleton" style="width:60px;height:14px;margin-bottom:var(--space-2);"></div><div class="skeleton" style="width:120px;height:32px;"></div></div>
+          <div class="stat-card"><div class="skeleton" style="width:60px;height:14px;margin-bottom:var(--space-2);"></div><div class="skeleton" style="width:50px;height:32px;"></div></div>
+          <div class="stat-card"><div class="skeleton" style="width:60px;height:14px;margin-bottom:var(--space-2);"></div><div class="skeleton" style="width:80px;height:32px;"></div></div>
+          <div class="stat-card"><div class="skeleton" style="width:60px;height:14px;margin-bottom:var(--space-2);"></div><div class="skeleton" style="width:100px;height:32px;"></div></div>
+        </div>
+      </div>
+      <div class="cards-section">
+        <div class="skeleton" style="width:100px;height:20px;margin-bottom:var(--space-4);"></div>
+        <div class="cards-grid">
+          <div class="skeleton-card-item"></div>
+          <div class="skeleton-card-item"></div>
+          <div class="skeleton-card-item"></div>
+          <div class="skeleton-card-item"></div>
+          <div class="skeleton-card-item"></div>
+          <div class="skeleton-card-item"></div>
+          <div class="skeleton-card-item"></div>
+          <div class="skeleton-card-item"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- My Collection View -->
+    <div id="viewCollection" class="collection-view hidden" role="tabpanel" aria-labelledby="tabCollection">
+      <div class="collection-header">
+        <div>
+          <h2 class="collection-title">My Collection</h2>
+          <p class="collection-subtitle" id="collectionSubtitle">0 cards collected</p>
+        </div>
+        <div class="collection-total-block" id="collectionTotalBlock">
+          <span class="collection-total-label">Total Value</span>
+          <span class="collection-total-value" id="collectionTotalValue">$0.00</span>
+        </div>
+      </div>
+
+      <div id="collectionEmpty" class="collection-empty">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+        </svg>
+        <p class="collection-empty-text">No cards collected yet</p>
+        <p class="collection-empty-hint">Search for a set and check the boxes next to cards to add them to your collection.</p>
+      </div>
+
+      <div id="collectionSets" class="collection-sets">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p>Data sourced from <a href="https://tcgdex.dev/" target="_blank" rel="noopener noreferrer">TCGdex API</a> &amp; <a href="https://www.tcgplayer.com/" target="_blank" rel="noopener noreferrer">TCGPlayer</a></p>
+    <p><a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer">Created with Perplexity Computer</a></p>
+  </footer>
+
+  <!-- Card Detail Modal -->
+  <div id="cardModal" class="card-modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Card details">
+    <div class="card-modal">
+      <button class="card-modal-close" id="cardModalClose" aria-label="Close card details">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <div class="card-modal-body">
+        <div class="card-modal-image">
+          <img id="modalCardImage" alt="" loading="lazy">
+        </div>
+        <div class="card-modal-info">
+          <h2 id="modalCardName" class="modal-card-name"></h2>
+          <div class="modal-meta-row">
+            <span id="modalCardNumber" class="modal-meta-badge"></span>
+            <span id="modalCardRarity" class="modal-meta-badge modal-rarity"></span>
+          </div>
+          <div id="modalCardPrice" class="modal-price-block"></div>
+          <div id="modalCardType" class="modal-detail-section hidden">
+            <h4>Type</h4>
+            <p id="modalCardTypeText"></p>
+          </div>
+          <div id="modalCardAbilities" class="modal-detail-section hidden">
+            <h4>Abilities</h4>
+            <div id="modalAbilitiesList"></div>
+          </div>
+          <div id="modalCardAttacks" class="modal-detail-section hidden">
+            <h4>Attacks</h4>
+            <div id="modalAttacksList"></div>
+          </div>
+          <div id="modalCardWeakRes" class="modal-detail-section hidden">
+            <h4>Weakness / Resistance</h4>
+            <p id="modalWeakResText"></p>
+          </div>
+          <div id="modalCardRetreat" class="modal-detail-section hidden">
+            <h4>Retreat Cost</h4>
+            <p id="modalRetreatText"></p>
+          </div>
+          <div id="modalCardText" class="modal-detail-section hidden">
+            <h4>Card Text</h4>
+            <p id="modalCardTextContent"></p>
+          </div>
+          <div id="modalCardArtist" class="modal-detail-section hidden">
+            <h4>Illustrator</h4>
+            <p id="modalArtistText"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

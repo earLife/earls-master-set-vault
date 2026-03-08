@@ -1,0 +1,215 @@
+/* Art direction: Pokemon TCG Master Set Calculator → Premium collector's portfolio tool
+   Palette: Cool/dark navy surfaces with warm gold accent — like a high-end card binder
+   Typography: Clash Display (display) + Inter (body) — geometric precision meets clean readability
+   Density: Balanced — data-rich but not cramped, with generous whitespace for cards */
+
+/* ===== FONTS ===== */
+:root {
+  --font-display: 'Clash Display', 'Inter', sans-serif;
+  --font-body: 'Inter', 'Helvetica Neue', sans-serif;
+}
+
+/* ===== TYPE SCALE ===== */
+:root {
+  --text-xs:   clamp(0.75rem,  0.7rem  + 0.25vw, 0.875rem);
+  --text-sm:   clamp(0.875rem, 0.8rem  + 0.35vw, 1rem);
+  --text-base: clamp(1rem,     0.95rem + 0.25vw, 1.125rem);
+  --text-lg:   clamp(1.125rem, 1rem    + 0.75vw, 1.5rem);
+  --text-xl:   clamp(1.5rem,   1.2rem  + 1.25vw, 2.25rem);
+  --text-2xl:  clamp(2rem,     1.2rem  + 2.5vw,  3.5rem);
+  --text-3xl:  clamp(2.5rem,   1rem    + 4vw,    5rem);
+  --text-hero: clamp(3rem,     0.5rem  + 7vw,    8rem);
+}
+
+/* ===== SPACING (4px base) ===== */
+:root {
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+}
+
+/* ===== CUSTOM PALETTE — Pokemon TCG Collector ===== */
+/* Dark-first: Deep navy surfaces, warm gold accent, pokeball red sparingly */
+
+:root, [data-theme="light"] {
+  /* Surfaces — warm light with subtle cool undertone */
+  --color-bg:               #f5f6fa;
+  --color-surface:          #ffffff;
+  --color-surface-2:        #f0f1f6;
+  --color-surface-offset:   #e8eaf0;
+  --color-surface-offset-2: #dfe1e9;
+  --color-surface-dynamic:  #d4d7e1;
+  --color-divider:          #c8cbd7;
+  --color-border:           #b8bcc9;
+
+  /* Text */
+  --color-text:             #0f172a;
+  --color-text-muted:       #64748b;
+  --color-text-faint:       #94a3b8;
+  --color-text-inverse:     #f8fafc;
+
+  /* Primary Accent — Gold */
+  --color-primary:          #d97706;
+  --color-primary-hover:    #b45309;
+  --color-primary-active:   #92400e;
+  --color-primary-highlight: #fef3c7;
+
+  /* Error — Pokeball Red (used sparingly) */
+  --color-error:            #dc2626;
+  --color-error-hover:      #b91c1c;
+  --color-error-active:     #991b1b;
+  --color-error-highlight:  #fee2e2;
+
+  /* Success */
+  --color-success:          #16a34a;
+  --color-success-hover:    #15803d;
+  --color-success-active:   #166534;
+  --color-success-highlight: #dcfce7;
+
+  /* Warning */
+  --color-warning:          #ea580c;
+  --color-warning-hover:    #c2410c;
+  --color-warning-active:   #9a3412;
+  --color-warning-highlight: #fff7ed;
+
+  /* Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-interactive: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Shadows (cool-tinted for light mode) */
+  --shadow-sm: 0 1px 2px oklch(0.2 0.02 250 / 0.06);
+  --shadow-md: 0 4px 12px oklch(0.2 0.02 250 / 0.08);
+  --shadow-lg: 0 12px 32px oklch(0.2 0.02 250 / 0.12);
+  --shadow-card: 0 2px 8px oklch(0.2 0.02 250 / 0.06), 0 0 0 1px oklch(0.2 0.02 250 / 0.04);
+
+  /* Content widths */
+  --content-narrow: 640px;
+  --content-default: 960px;
+  --content-wide: 1200px;
+  --content-full: 100%;
+}
+
+/* ===== DARK MODE (Primary) ===== */
+[data-theme="dark"] {
+  /* Surfaces — Deep navy, like a premium card binder */
+  --color-bg:               #0f172a;
+  --color-surface:          #1e293b;
+  --color-surface-2:        #253348;
+  --color-surface-offset:   #1a2438;
+  --color-surface-offset-2: #2a3a52;
+  --color-surface-dynamic:  #334155;
+  --color-divider:          #334155;
+  --color-border:           #475569;
+
+  /* Text */
+  --color-text:             #e2e8f0;
+  --color-text-muted:       #94a3b8;
+  --color-text-faint:       #64748b;
+  --color-text-inverse:     #0f172a;
+
+  /* Primary Accent — Warm Gold */
+  --color-primary:          #f59e0b;
+  --color-primary-hover:    #fbbf24;
+  --color-primary-active:   #d97706;
+  --color-primary-highlight: #2a2419;
+
+  /* Error — Red */
+  --color-error:            #ef4444;
+  --color-error-hover:      #f87171;
+  --color-error-active:     #dc2626;
+  --color-error-highlight:  #2a1919;
+
+  /* Success */
+  --color-success:          #22c55e;
+  --color-success-hover:    #4ade80;
+  --color-success-active:   #16a34a;
+  --color-success-highlight: #192a1e;
+
+  /* Warning */
+  --color-warning:          #f97316;
+  --color-warning-hover:    #fb923c;
+  --color-warning-active:   #ea580c;
+  --color-warning-highlight: #2a2019;
+
+  /* Shadows (deeper for dark mode) */
+  --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.3);
+  --shadow-md: 0 4px 12px oklch(0 0 0 / 0.4);
+  --shadow-lg: 0 12px 32px oklch(0 0 0 / 0.5);
+  --shadow-card: 0 2px 8px oklch(0 0 0 / 0.3), 0 0 0 1px oklch(1 0 0 / 0.05);
+}
+
+/* System preference fallback */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-bg:               #0f172a;
+    --color-surface:          #1e293b;
+    --color-surface-2:        #253348;
+    --color-surface-offset:   #1a2438;
+    --color-surface-offset-2: #2a3a52;
+    --color-surface-dynamic:  #334155;
+    --color-divider:          #334155;
+    --color-border:           #475569;
+    --color-text:             #e2e8f0;
+    --color-text-muted:       #94a3b8;
+    --color-text-faint:       #64748b;
+    --color-text-inverse:     #0f172a;
+    --color-primary:          #f59e0b;
+    --color-primary-hover:    #fbbf24;
+    --color-primary-active:   #d97706;
+    --color-primary-highlight: #2a2419;
+    --color-error:            #ef4444;
+    --color-error-hover:      #f87171;
+    --color-error-active:     #dc2626;
+    --color-error-highlight:  #2a1919;
+    --color-success:          #22c55e;
+    --color-success-hover:    #4ade80;
+    --color-success-active:   #16a34a;
+    --color-success-highlight: #192a1e;
+    --color-warning:          #f97316;
+    --color-warning-hover:    #fb923c;
+    --color-warning-active:   #ea580c;
+    --color-warning-highlight: #2a2019;
+    --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.3);
+    --shadow-md: 0 4px 12px oklch(0 0 0 / 0.4);
+    --shadow-lg: 0 12px 32px oklch(0 0 0 / 0.5);
+    --shadow-card: 0 2px 8px oklch(0 0 0 / 0.3), 0 0 0 1px oklch(1 0 0 / 0.05);
+  }
+}
+
+/* ===== SKELETON LOADER ===== */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-offset) 25%,
+    var(--color-surface-dynamic) 50%,
+    var(--color-surface-offset) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}
